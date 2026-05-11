@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Library Management System</h1>
+        <nav>
+            <button class="nav-btn active" onclick="showSection('dashboard')">Dashboard</button>
+            <button class="nav-btn" onclick="showSection('students')">Students</button>
+            <button class="nav-btn" onclick="showSection('books')">Books</button>
+            <button class="nav-btn" onclick="showSection('issue-return')">Issue/Return</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <h2>Dashboard</h2>
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>Total Students</h3>
+                    <p id="total-students">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Books</h3>
+                    <p id="total-books">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Books Issued</h3>
+                    <p id="books-issued">0</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Students Section -->
+        <section id="students" class="section">
+            <h2>Student Management</h2>
+            <form id="add-student-form">
+                <h3>Add New Student</h3>
+                <input type="text" id="student-name" placeholder="Name" required>
+                <input type="text" id="student-id" placeholder="Student ID" required>
+                <input type="text" id="student-dept" placeholder="Department" required>
+                <input type="email" id="student-email" placeholder="Email" required>
+                <button type="submit">Add Student</button>
+            </form>
+
+            <h3>Student List</h3>
+            <div id="student-list">
+                <!-- Students will be displayed here -->
+            </div>
+        </section>
+
+        <!-- Books Section -->
+        <section id="books" class="section">
+            <h2>Book Management</h2>
+            <form id="add-book-form">
+                <h3>Add New Book</h3>
+                <input type="text" id="book-title" placeholder="Title" required>
+                <input type="text" id="book-author" placeholder="Author" required>
+                <input type="text" id="book-isbn" placeholder="ISBN" required>
+                <input type="text" id="book-category" placeholder="Category" required>
+                <input type="text" id="book-publisher" placeholder="Publisher" required>
+                <input type="number" id="book-year" placeholder="Year" required>
+                <input type="number" id="book-quantity" placeholder="Quantity" required min="1">
+                <button type="submit">Add Book</button>
+            </form>
+
+            <h3>Book List</h3>
+            <input type="text" id="search-books" placeholder="Search books...">
+            <table id="books-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>ISBN</th>
+                        <th>Category</th>
+                        <th>Publisher</th>
+                        <th>Year</th>
+                        <th>Available</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Books will be displayed here -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Issue/Return Section -->
+        <section id="issue-return" class="section">
+            <h2>Issue/Return Books</h2>
+
+            <div class="issue-return-container">
+                <form id="issue-book-form">
+                    <h3>Issue Book</h3>
+                    <select id="issue-student" required>
+                        <option value="">Select Student</option>
+                    </select>
+                    <select id="issue-book" required>
+                        <option value="">Select Book</option>
+                    </select>
+                    <button type="submit">Issue Book</button>
+                </form>
+
+                <form id="return-book-form">
+                    <h3>Return Book</h3>
+                    <select id="return-student" required>
+                        <option value="">Select Student</option>
+                    </select>
+                    <select id="return-book" required>
+                        <option value="">Select Book to Return</option>
+                    </select>
+                    <button type="submit">Return Book</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Student Profile Modal -->
+    <div id="student-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="student-profile-name"></h2>
+            <p><strong>ID:</strong> <span id="student-profile-id"></span></p>
+            <p><strong>Department:</strong> <span id="student-profile-dept"></span></p>
+            <p><strong>Email:</strong> <span id="student-profile-email"></span></p>
+            <h3>Issued Books</h3>
+            <ul id="student-issued-books">
+                <!-- Issued books will be listed here -->
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
